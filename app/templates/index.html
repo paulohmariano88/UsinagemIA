@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css" rel="stylesheet">    
+</head>
+<body>
+
+    <header>
+        <i class="fa-solid fa-microchip"></i>
+        <div>
+            <h1>Centro 4.0 FIEMG</h1>
+            <p>Análise de Projetos de Usinagem com IA</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="left-panel">
+            <div class="card">
+                <h2 class="section-title"><i class="fa-solid fa-gear"></i> Etapa 1: Upload do Desenho</h2>
+                <div class="upload-area">
+                    <button class="btn-close"><i class="fa-solid fa-xmark"></i></button>
+                    <img src="" alt="Desenho Técnico">
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Etapa 2: Parâmetros</h2>
+                <form action="/analisar" method="POST">
+                    <div class="params-grid">
+                        <div class="form-group">
+                            <label>Material</label>
+                            <select class="form-control" name="material">
+                                <option>Alumínio 6061</option>
+                                <option>Aço Inox 304</option>
+                                <option>Aço 1020</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de Máquina</label>
+                            <select class="form-control" name="maquina">
+                                <option>Fresadora CNC 3 Eixos</option>
+                                <option>Fresadora CNC 5 Eixos</option>
+                                <option>Torno CNC</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Qtd. de peças</label>
+                            <input type="number" class="form-control" name="quantidade" min="1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Tolerância geral</label>
+                            <select class="form-control" name="tolerancia">
+                                <option>ISO 2768-m (média)</option>
+                                <option>ISO 2768-f (fina)</option>
+                                <option>ISO 2768-c (grossa)</option>
+                                <option>IT6 (alta precisão)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Acabamento</label>
+                            <select class="form-control" name="acabamento">
+                                <option>Ra 1,6 µm</option>
+                                <option>Ra 3,2 µm</option>
+                                <option>Ra 0,8 µm</option>
+                                <option>Ra 6,3 µm</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pós-processo</label>
+                            <select class="form-control" name="posprocesso">
+                                <option>Nenhum</option>
+                                <option>Anodização</option>
+                                <option>Pintura Eletrostática</option>
+                                <option>Tratamento Térmico</option>
+                            </select>
+                        </div>
+                    </div>
+                    <br>
+                    <button type="submit" class="btn-primary">Analisar Projeto</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="card">
+                <div class="results-header">
+                    <h2 class="section-title" style="margin-bottom: 0;"><i class="fa-solid fa-microchip"></i> Resultados da Análise</h2>
+                    <button class="btn-export"><i class="fa-solid fa-file-pdf"></i> Exportar PDF</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-regular fa-clock"></i></div>
+                        <div class="stat-info">
+                            <span>Tempo Estimado</span>
+                            <strong></strong>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                        <div class="stat-info">
+                            <span>Custo Estimado</span>
+                            <strong></strong>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <div class="stat-info">
+                            <span>Complexidade</span>
+                            <strong class="badge-warning"></strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-section">
+                    <div class="code-section-header">
+                        <h3>Código G Gerado (Exemplo)</h3>
+                        <button class="btn-copy"><i class="fa-regular fa-copy"></i> Copiar</button>
+                    </div>
+                    <div class="gcode-container">
+                        G02 X-50 Y0 I50 J0 F800
+
+                        ; Furo central
+                        G00 X0 Y0 Z5
+                        G01 Z-15 F300 ; Furação
+                        G00 Z5
+
+                        ; Finalização
+                        G00 Z50 ; Retorno altura segura
+                        M05 ; Desliga spindle
+                        M30 ; Fim do programa
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sistema desenvolvido pelo Centro 4.0 FIEMG - Contagem/MG</p>
+        <p>Os valores são estimativas geradas por IA e podem variar conforme especificações detalhadas do projeto.</p>
+    </footer>
+
+</body>
+</html>

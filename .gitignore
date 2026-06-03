@@ -1,0 +1,55 @@
+# ==============================
+# Binários e Executáveis do Go
+# ==============================
+# Ignora o executável gerado ao rodar "go build"
+/usinagemia
+/usinagemia.exe
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# ==============================
+# Dados Locais da Inteligência Artificial
+# ==============================
+# MUITO IMPORTANTE: Ignora a pasta onde o modelo DeepSeek será salvo via Docker.
+# Isso evita o upload de gigabytes para o seu repositório Git.
+ollama_data/
+/ollama_data
+
+# ==============================
+# Arquivos de Ambiente e Segurança
+# ==============================
+.env
+.env.local
+*.pem
+*.key
+
+# ==============================
+# Dependências do Go
+# ==============================
+# Ignora a pasta vendor caso você rode "go mod vendor" no futuro
+vendor/
+
+# ==============================
+# Configurações de IDE / Editores (VS Code)
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Arquivos Nativos do Sistema Operacional
+# ==============================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+ehthumbs_vista.db
+[Tt]humbs.db

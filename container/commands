@@ -1,0 +1,5 @@
+#Iniciar o arquivo docker-compose.yml
+docker compose up -d
+
+#Baixar e executar o modelo
+docker exec -it deepseek-vision-local ollama pull deepseek-ocr
