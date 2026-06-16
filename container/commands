@@ -1,5 +1,9 @@
-#Iniciar o arquivo docker-compose.yml
+# sobe tudo
 docker compose up -d
 
-#Baixar e executar o modelo
-docker exec -it deepseek-vision-local ollama pull deepseek-ocr
+# acompanha o download do modelo
+docker exec -it qwen-vision-local ollama pull qwen2.5vl:7b
+
+# confirma que o modelo está disponível
+docker exec qwen-vision-local ollama list
+

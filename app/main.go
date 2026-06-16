@@ -1,6 +1,5 @@
 package main
 
-
 import (
 	"fmt"
 	"log"
@@ -8,18 +7,19 @@ import (
 	"usinagemia/handle"
 )
 
-
 func main() {
-
-	handle.IndexPage()
-
+	routes()
 	host := "0.0.0.0"
 	port := ":8181"
-
 	fmt.Printf("Servidor rodando em http://localhost%s\n", port)
-	fmt.Printf("Server is running on port %s\n", port)
 	if err := http.ListenAndServe(host+port, nil);
 		err != nil {
 			log.Fatalf("Failed to start server: %v", err)
 		}
 }
+
+func routes() {
+	handle.IndexPage()
+	http.HandleFunc("/analyze", handle.AnalisysHandle)
+}
+

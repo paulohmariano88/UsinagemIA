@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{.Title}}</title>
+    <title>Centro 4.0 FIEMG - Analise de Usinagem IA</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/css/style.css" rel="stylesheet">    
@@ -21,16 +21,20 @@
     <main>
         <div class="left-panel">
             <div class="card">
-                <h2 class="section-title"><i class="fa-solid fa-gear"></i> Etapa 1: Upload do Desenho</h2>
-                <div class="upload-area">
-                    <button class="btn-close"><i class="fa-solid fa-xmark"></i></button>
-                    <img src="" alt="Desenho Técnico">
-                </div>
-            </div>
+                <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Etapa 1: Parâmetros</h2>
+                <form action="/analyze" method="POST" enctype="multipart/form-data">
+                    <div class="card">
+                        <h2 class="section-title"><i class="fa-solid fa-gear"></i>Upload do Desenho</h2>
+                        <div class="upload-area">
+                            <div class="form-group">
+                                <input type="file" name="draw_image" accept=".pdf,.dxf,.dwg,.png,.jpeg,.jpg" required>
+                            </div>
+                            <div class="row">    
+                                <img src="" >
+                            </div>    
+                        </div>
+                    </div>
 
-            <div class="card">
-                <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Etapa 2: Parâmetros</h2>
-                <form action="/analisar" method="POST">
                     <div class="params-grid">
                         <div class="form-group">
                             <label>Material</label>
@@ -42,7 +46,7 @@
                         </div>
                         <div class="form-group">
                             <label>Tipo de Máquina</label>
-                            <select class="form-control" name="maquina">
+                            <select class="form-control" name="type_machine">
                                 <option>Fresadora CNC 3 Eixos</option>
                                 <option>Fresadora CNC 5 Eixos</option>
                                 <option>Torno CNC</option>
@@ -51,11 +55,11 @@
                         
                         <div class="form-group">
                             <label>Qtd. de peças</label>
-                            <input type="number" class="form-control" name="quantidade" min="1" value="1">
+                            <input type="number" class="form-control" name="number_of_pieces" min="1" value="1">
                         </div>
                         <div class="form-group">
                             <label>Tolerância geral</label>
-                            <select class="form-control" name="tolerancia">
+                            <select class="form-control" name="tolerance">
                                 <option>ISO 2768-m (média)</option>
                                 <option>ISO 2768-f (fina)</option>
                                 <option>ISO 2768-c (grossa)</option>
@@ -64,7 +68,7 @@
                         </div>
                         <div class="form-group">
                             <label>Acabamento</label>
-                            <select class="form-control" name="acabamento">
+                            <select class="form-control" name="finish">
                                 <option>Ra 1,6 µm</option>
                                 <option>Ra 3,2 µm</option>
                                 <option>Ra 0,8 µm</option>
@@ -73,7 +77,7 @@
                         </div>
                         <div class="form-group">
                             <label>Pós-processo</label>
-                            <select class="form-control" name="posprocesso">
+                            <select class="form-control" name="post_processing">
                                 <option>Nenhum</option>
                                 <option>Anodização</option>
                                 <option>Pintura Eletrostática</option>
@@ -93,48 +97,64 @@
                     <h2 class="section-title" style="margin-bottom: 0;"><i class="fa-solid fa-microchip"></i> Resultados da Análise</h2>
                     <button class="btn-export"><i class="fa-solid fa-file-pdf"></i> Exportar PDF</button>
                 </div>
-
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fa-regular fa-clock"></i></div>
                         <div class="stat-info">
                             <span>Tempo Estimado</span>
-                            <strong></strong>
+                            <strong>{{ .EstimatedTime }}</strong>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fa-solid fa-dollar-sign"></i></div>
                         <div class="stat-info">
                             <span>Custo Estimado</span>
-                            <strong></strong>
+                            <strong>{{.EstimatedCost }}</strong>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fa-solid fa-gauge-high"></i></div>
                         <div class="stat-info">
                             <span>Complexidade</span>
-                            <strong class="badge-warning"></strong>
+                            <strong class="badge-warning">{{.Complexity}}</strong>
                         </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <div class="stat-info">
+                            <span>Razão de Complexidade</span>
+                            <div>{{.ComplexityReason}}</div> </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <div class="stat-info">
+                            <span>Operações</span>
+                            <div>{{.Operations}}</div> </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <div class="stat-info">
+                            <span>Detalhes</span>
+                            <div>{{.Comments}}</div> </div>
                     </div>
                 </div>
 
                 <div class="code-section">
                     <div class="code-section-header">
-                        <h3>Código G Gerado (Exemplo)</h3>
+                        <h3>Código G Gerado</h3>
                         <button class="btn-copy"><i class="fa-regular fa-copy"></i> Copiar</button>
                     </div>
                     <div class="gcode-container">
-                        G02 X-50 Y0 I50 J0 F800
-
-                        ; Furo central
-                        G00 X0 Y0 Z5
-                        G01 Z-15 F300 ; Furação
-                        G00 Z5
-
-                        ; Finalização
-                        G00 Z50 ; Retorno altura segura
-                        M05 ; Desliga spindle
-                        M30 ; Fim do programa
+                        {{if .GCODE}}
+                            <h2 class="section-title"><i class="fa-solid fa-code"></i> G-Code Base</h2>
+                            <pre class="gcode-block">{{.GCODE}}</pre>
+                            <button onclick="copyGCode()" class="btn-secondary">
+                                <i class="fa-solid fa-copy"></i> Copiar G-Code
+                            </button>
+                        {{end}}
                     </div>
                 </div>
             </div>
@@ -143,8 +163,16 @@
 
     <footer>
         <p>Sistema desenvolvido pelo Centro 4.0 FIEMG - Contagem/MG</p>
-        <p>Os valores são estimativas geradas por IA e podem variar conforme especificações detalhadas do projeto.</p>
+        <p>Os valores são estimativas geradas por Inteligencia Artificial(IA) e podem variar conforme especificações detalhadas do projeto.</p>
     </footer>
 
+    <script>
+        function copyGCode() {
+            const code = document.querySelector('.gcode-block').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('G-Code copiado!');
+            });
+        }
+        </script>
 </body>
 </html>

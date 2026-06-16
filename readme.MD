@@ -6,12 +6,12 @@ Desenvolvido no **Centro 4.0 FIEMG - Contagem/MG**.
 
 ## 🚀 Funcionalidades
 
-- **Leitura de Desenhos:** Suporte para upload de plantas e desenhos técnicos em PDF, PNG, JPG e DXF.
-- **Parametrização Flexível:** Configuração de material, tipo de máquina (ex: Fresadora CNC), quantidade, tolerâncias, acabamento e pós-processamento.
-- **Estimativas Automatizadas:** Cálculo inteligente de Tempo Estimado, Custo Estimado e Nível de Complexidade da peça.
-- **Geração de G-Code:** Criação de uma base de código G preliminar a partir da interpretação visual do desenho da peça pela IA.
-- **Exportação de Projetos:** Geração de relatórios consolidados em PDF contendo o descritivo técnico e orçamentário.
-- **Privacidade Total:** Inferência de IA rodando 100% localmente usando o modelo DeepSeek VL2, garantindo o sigilo industrial dos projetos.
+- ** Leitura de Desenhos:** Suporte para upload de plantas e desenhos técnicos em PDF, PNG, JPG e DXF.
+- ** Parametrização Flexível:** Configuração de material, tipo de máquina (ex: Fresadora CNC), quantidade, tolerâncias, acabamento e pós-processamento.
+- ** Estimativas Automatizadas:** Cálculo inteligente de Tempo Estimado, Custo Estimado e Nível de Complexidade da peça.
+- ** Geração de G-Code:** Criação de uma base de código G preliminar a partir da interpretação visual do desenho da peça pela IA.
+- ** Exportação de Projetos:** Geração de relatórios consolidados em PDF contendo o descritivo técnico e orçamentário.
+- ** Privacidade Total:** Inferência de IA rodando 100% localmente usando o modelo DeepSeek VL2, garantindo o sigilo industrial dos projetos.
 
 ## 🛠️ Tecnologias Utilizadas
 
@@ -19,7 +19,6 @@ Desenvolvido no **Centro 4.0 FIEMG - Contagem/MG**.
 * **Backend:** Go (Golang)
 * **Frontend/Views:** Go Templates (HTML/CSS/JS)
 * **Gerenciamento de Dependências:** Go Modules (`go.mod`)
-
 
 ## Requisitos Funcionais (RF)
 
